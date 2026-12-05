@@ -63,7 +63,7 @@ To set up the necessary environment for running this project, follow the steps b
 
 ## 📦 Download Resources
 
-- Download the **preprocessed features archive** from [Google Drive](https://drive.google.com/file/d/1506WjfwegXhT5DM9e4bXSoBgq7uvUPpA/view?usp=sharing) and extract it so that the preprocessed files are located under `./data/`.
+- Download the **preprocessed features archive** from [Hugging Face](https://huggingface.co/datasets/xlt99/FlowerDance-Preprocessed) or [Google Drive](https://drive.google.com/file/d/1506WjfwegXhT5DM9e4bXSoBgq7uvUPpA/view?usp=sharing). Extract the archive in the project root so the files are under `./data/`. The Hugging Face dataset card provides the `data.7z` download command and checksum.
 - Download the **evaluation checkpoint archive** from [Google Drive](https://drive.google.com/file/d/19Wxo3Zgq8dF3BLwncNEEtsq0O9nbcL6D/view?usp=sharing) and extract it in the project root. The archive creates the required `./runs/` directory.
 
 ---
@@ -128,7 +128,10 @@ List all supported dance genres:
 python inference.py --list-genres
 ```
 
-The checkpoint is downloaded automatically from [Hugging Face](https://huggingface.co/xlt99/FlowerDance) when `--checkpoint` is omitted. Generated motions are saved to `inference_outputs/`.
+Pass `--checkpoint` to select a local checkpoint. When omitted, the script first
+looks for `runs/train/uniform2/weights/train-3700.pt` and downloads the checkpoint
+from [Hugging Face](https://huggingface.co/xlt99/FlowerDance) if the local file is
+absent. Generated motions are saved to `inference_outputs/` by default.
 
 ---
 
